@@ -31,7 +31,7 @@
       gap: 12px;
     }
 
-    .choices button {
+    button {
       padding: 10px 28px;
       font-size: 16px;
       border: none;
@@ -40,46 +40,43 @@
       cursor: pointer;
     }
 
-    #yesBtn { background: #2e7d32; }
-    #noBtn  { background: #c62828; }
+    #yes { background: #2e7d32; }
+    #no  { background: #c62828; }
 
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+    #message {
       display: none;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .overlay.show {
-      display: flex;
-    }
-
-    .popup {
-      background: white;
-      padding: 24px 32px;
-      border-radius: 12px;
-      text-align: center;
-      max-width: 320px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .popup p {
-      margin: 0 0 16px;
       font-size: 18px;
-    }
-
-    .popup button {
-      padding: 8px 24px;
-      font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      background: #1565c0;
-      color: white;
-      cursor: pointer;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <p>tats, pa utang</p>
+  <svg class="heart" width="200" height="200" viewBox="0 0 24 24">
+    <path fill="red" d="M12 21C12 21 3 14 3 8.5C3 5.5 5.5 3 8.5 3C10 3 11.3 3.8 12 5C12.7 3.8 14 3 15.5 3C18.5 3 21 5.5 21 8.5C21 14 12 21 12 21Z"/>
+  </svg>
+
+  <div class="choices">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <p id="message">salamat next life kona bayaran</p>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const choices = document.querySelector('.choices');
+    const message = document.getElementById('message');
+
+    noBtn.addEventListener('click', () => {
+      noBtn.style.display = 'none';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      choices.style.display = 'none';
+      message.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
